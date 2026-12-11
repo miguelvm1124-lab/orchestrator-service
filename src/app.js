@@ -1,12 +1,12 @@
 const express = require('express');
+const cors = require('cors');                                    
 const orchestratorRoutes = require('./routes/orchestrator.routes');
 
 const app = express();
 
-// Middleware para interpretar peticiones JSON
+app.use(cors());                                                 
 app.use(express.json());
 
-// Registrar rutas
 app.use('/', orchestratorRoutes);
 
 module.exports = app;
